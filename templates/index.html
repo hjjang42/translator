@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolyTranslate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=3" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="title">PolyTranslate</h1>
+        <div class="lang-switch" role="group" aria-label="UI language">
+          <button type="button" class="lang-btn active" data-ui-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-ui-lang="en">English</button>
+        </div>
+      </div>
+      <p class="subtitle" data-i18n="subtitle">원문을 자동 감지하고 선택한 언어로 번역</p>
+    </header>
+
+    <section class="card input-card">
+      <div class="card-head">
+        <span class="card-label" data-i18n="input_label">원문 입력</span>
+        <span class="hint" data-i18n="paste_hint">붙여넣기 시 자동 번역</span>
+      </div>
+
+      <textarea
+        id="sourceText"
+        class="source-input"
+        rows="5"
+        data-i18n-placeholder="input_placeholder"
+        placeholder="텍스트를 붙여넣거나 파일을 업로드하세요…"
+      ></textarea>
+
+      <div
+        id="dropZone"
+        class="drop-zone"
+        tabindex="0"
+        role="button"
+        aria-label="파일 업로드"
+      >
+        <div class="drop-icon">📎</div>
+        <p class="drop-title" data-i18n="drop_title">파일을 여기에 끌어다 놓거나 클릭하세요</p>
+        <p class="drop-formats" id="formatHint" data-i18n="drop_formats">이미지 · PDF · DOCX · TXT 등</p>
+        <input type="file" id="fileInput" hidden accept=".png,.jpg,.jpeg,.bmp,.webp,.gif,.tif,.tiff,.heic,.heif,.pdf,.docx,.txt,.md,.csv,.json,.html,.htm" />
+      </div>
+
+      <div id="fileBadge" class="file-badge hidden">
+        <span id="fileName"></span>
+        <button type="button" id="clearFile" class="icon-btn" aria-label="remove file">×</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="uploadBtn" class="btn btn-outline">
+          <span data-i18n="upload">파일 선택</span>
+        </button>
+        <button type="button" id="clearBtn" class="btn btn-ghost" data-i18n="clear">지우기</button>
+        <button type="button" id="translateBtn" class="btn btn-primary" data-i18n="translate">번역</button>
+      </div>
+    </section>
+
+    <div class="detect-row">
+      <span class="detect-label" data-i18n="detected">감지된 언어</span>
+      <span id="detectedValue" class="detect-value">—</span>
+    </div>
+
+    <div class="target-row">
+      <span class="target-label" data-i18n="translate_to">번역 언어</span>
+      <div class="target-switch" role="group" aria-label="Target language">
+        <button type="button" class="target-btn" data-target="ko">한국어</button>
+        <button type="button" class="target-btn" data-target="en">English</button>
+        <button type="button" class="target-btn" data-target="ja">日本語</button>
+        <button type="button" class="target-btn" data-target="zh-CN">中文</button>
+      </div>
+      <span class="target-hint" data-i18n="target_hint">한↔영 자동 · 일·중 선택 가능</span>
+    </div>
+
+    <section class="card result-single">
+      <div class="result-head">
+        <h2 class="result-title" id="resultTitle">—</h2>
+        <button type="button" id="copyResultBtn" class="copy-btn" title="Copy">⎘</button>
+      </div>
+      <div class="result-body empty" id="resultBody">번역 결과가 여기에 표시됩니다</div>
+    </section>
+
+    <section class="card summary-card" id="summarySection">
+      <div class="summary-head">
+        <div>
+          <h2 class="summary-title" data-i18n="summary_title">3줄 요약</h2>
+          <p class="summary-sub" data-i18n="summary_sub">Gemini가 원문을 3줄로 요약하고 음성으로 읽어 줍니다</p>
+        </div>
+        <button type="button" id="playTtsBtn" class="btn btn-outline btn-play" disabled>
+          <span class="play-icon">▶</span>
+          <span data-i18n="play_tts">듣기</span>
+        </button>
+      </div>
+      <ol id="summaryLines" class="summary-lines">
+        <li class="empty" data-i18n="summary_empty">번역 후 요약이 표시됩니다</li>
+      </ol>
+      <audio id="summaryAudio" hidden></audio>
+    </section>
+
+    <footer class="footer">
+      <span id="status" class="status" data-i18n="ready">준비됨</span>
+      <button type="button" id="copyResultFooterBtn" class="btn btn-text" data-i18n="copy_result">결과 복사</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=3"></script>
+</body>
+</html>
